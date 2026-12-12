@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Historical value — Workspace</title>
+  <!-- load layout, dark colors, and page behavior -->
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dark.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="history">
+  <!-- keyboard shortcut to the main content -->
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="workspace standalone">
+    <!-- return home and show the selected portfolio -->
+    <header class="topbar">
+      <div class="tool-heading"><a class="button secondary" href="/">← Workspace</a><h1 id="history-title" class="tool-page-title">Historical value</h1></div>
+      <span class="active-portfolio" id="active-portfolio" aria-label="Selected portfolio"></span>
+    </header>
+    <main id="main">
+      <section id="history-view" aria-labelledby="history-title">
+        <!-- choose the report range and optional stock -->
+        <form id="report-form" class="filter-bar compact-filters"><div class="field"><label for="report-start">From</label><input type="date" id="report-start" required></div><div class="field"><label for="report-end">Through</label><input type="date" id="report-end" required></div><div class="field stock-field"><label for="report-stock">Stock</label><select id="report-stock"><option value="">All stocks</option></select></div><button type="submit" class="button primary" id="generate-report">View history <span aria-hidden="true">→</span></button></form>
+        <!-- show feedback from saved changes or failed requests -->
+        <div id="notice" role="status" class="notice" hidden></div>
+        <!-- show invalid filters or report errors -->
+        <p id="report-error" class="form-error" role="alert" hidden></p>
+        <!-- main table filled from stored records -->
+        <article class="panel primary-table"><div class="panel-heading"><div><h2>What you held</h2><p id="holdings-subtitle">Your positions at the end of the selected range</p></div><span class="quiet-badge" id="position-count">0 positions</span></div><div class="table-scroll"><table><!-- table column labels -->
+<thead><tr><th>Stock</th><th class="numeric">Shares held</th><th class="numeric">Closing price</th><th>Price date</th><th class="numeric">Market value</th></tr></thead><!-- positions remain visible even when prices are missing -->
+<tbody id="holdings-body"><tr><td colspan="5" class="table-empty">Your historical holdings will appear here.</td></tr></tbody><!-- show the full total or an incomplete known subtotal -->
+<tfoot id="holdings-foot" hidden><tr><th colspan="4" scope="row" id="holdings-total-label">Total holdings value</th><td class="numeric" id="holdings-total">—</td></tr></tfoot></table></div><p id="missing-notice" class="inline-notice" hidden>Closing prices are unavailable for some held stocks. Share quantities are shown; the total market value is incomplete.</p></article>
+<!-- supporting numbers and chart below the main table -->
+<div class="report-secondary">
+        <!-- starting value, ending value, purchases, and sales -->
+        <div class="metrics"><article class="metric"><span class="metric-label">Starting holdings value</span><strong id="starting-value">—</strong><span class="metric-note" id="starting-caption">Before your selected range</span></article><article class="metric featured"><span class="metric-label">Ending holdings value <span aria-hidden="true">↗</span></span><strong id="ending-value">—</strong><span class="metric-note" id="ending-caption">At the close of your end date</span></article><article class="metric"><span class="metric-label">Purchases in period</span><strong id="purchase-value">—</strong><span class="metric-note">Shares × execution price</span></article><article class="metric"><span class="metric-label">Sales in period</span><strong id="sale-value">—</strong><span class="metric-note">Shares × execution price</span></article></div>
+        <!-- daily market values with gaps for missing prices -->
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Holdings over time</h2><p id="chart-subtitle">End-of-day market value · USD</p></div><span class="chart-legend"><i></i>Holdings value</span></div><div class="chart-wrap" id="chart-wrap"><div class="chart-grid" aria-hidden="true"></div><div class="empty-state chart-empty" id="chart-empty"><div class="empty-icon" aria-hidden="true">↗</div><h3 id="chart-empty-title">Your history starts here.</h3><p id="chart-empty-message">Record trades from the Trade ledger page to see your holdings.</p></div><!-- javascript draws the chart inside this svg -->
+<svg id="value-chart" viewBox="0 0 1000 270" role="img" aria-label="Historical holdings value" aria-describedby="chart-accessible" hidden></svg><p class="sr-only" id="chart-accessible"></p></div><div class="chart-footer"><span>Historical market value</span><span>Gaps indicate incomplete valuations. Purchases and sales affect value; this is not a return calculation.</span></div></article>
+</div>
+        <!-- explain how saved closing prices are used -->
+        <p class="page-footnote">Prices come from your saved daily closes. Non-trading dates use the most recent available close within coverage. The actual price date is shown for each position.</p>
+      </section>
+      <!-- page name and database connection status -->
+      <footer class="app-footer"><span>Workspace / Historical value</span><span class="page-connection"><span id="connection-dot" class="connection-dot"></span><span id="connection-label">Connecting…</span></span></footer>
+    </main>
+  </div>
+</body>
+</html>

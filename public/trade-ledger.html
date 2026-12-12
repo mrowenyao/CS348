@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Trade ledger — Workspace</title>
+  <!-- load layout, dark colors, and page behavior -->
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dark.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-page="trades">
+  <!-- keyboard shortcut to the main content -->
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="workspace standalone">
+    <!-- return home and show the selected portfolio -->
+    <header class="topbar">
+      <div class="tool-heading"><a class="button secondary" href="/">← Workspace</a><h1 id="trades-title" class="tool-page-title">Trade ledger</h1></div>
+      <span class="active-portfolio" id="active-portfolio" aria-label="Selected portfolio"></span>
+    </header>
+    <main id="main">
+      <section id="trades-view" aria-labelledby="trades-title">
+        <!-- filter the trade list by stock and dates -->
+        <form class="filter-bar compact-filters" id="trade-filter-form"><div class="field stock-field"><label for="trade-filter-stock">Stock</label><select id="trade-filter-stock"><option value="">All stocks</option></select></div><div class="field"><label for="trade-filter-start">From</label><input type="date" id="trade-filter-start"></div><div class="field"><label for="trade-filter-end">Through</label><input type="date" id="trade-filter-end"></div><button class="button secondary" type="submit">Apply filters</button><button class="text-button" id="clear-trade-filters" type="button">Clear</button></form>
+        <!-- data tools and trade entry above the table -->
+        <div class="table-toolbar"><div class="table-actions"><button type="button" class="button secondary" id="manage-data">Manage data</button><button type="button" class="button primary" id="new-trade">＋ Record a trade</button></div><p id="ledger-summary" class="ledger-summary">No trades recorded yet.</p></div>
+        <!-- show feedback from saved changes or failed requests -->
+        <div id="notice" role="status" class="notice" hidden></div>
+        <!-- main table filled from stored records -->
+        <article class="panel primary-table"><div class="table-scroll"><table class="trade-table"><!-- table column labels -->
+<thead><tr><th>Date</th><th>Stock</th><th>Action</th><th class="numeric">Shares</th><th class="numeric">Price / share</th><th class="numeric">Trade amount</th><th><span class="sr-only">Actions</span></th></tr></thead><!-- javascript replaces these rows with saved trades -->
+<tbody id="trades-body"><tr><td colspan="7" class="table-empty">Your purchases and sales will appear here.</td></tr></tbody></table></div></article>
+      </section>
+      <!-- page name and database connection status -->
+      <footer class="app-footer"><span>Workspace / Trade ledger</span><span class="page-connection"><span id="connection-dot" class="connection-dot"></span><span id="connection-label">Connecting…</span></span></footer>
+    </main>
+  </div>
+  <!-- form for creating or editing a trade -->
+  <dialog id="trade-dialog" aria-labelledby="trade-dialog-title"><div class="dialog-heading"><div><p class="eyebrow">TRADE LEDGER</p><h2 id="trade-dialog-title">Record a trade</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close trade form">×</button></div><form id="trade-form"><!-- an empty id creates a new trade -->
+<input type="hidden" id="trade-id"><!-- choose a purchase or sale -->
+<div class="segmented"><label><input type="radio" name="side" value="BUY" checked><span>Buy shares</span></label><label><input type="radio" name="side" value="SELL"><span>Sell shares</span></label></div><div class="field"><label for="trade-stock">Stock</label><!-- stock choices come from the database -->
+<select id="trade-stock" required></select><small id="trade-coverage">Closing prices are optional. Record trades first and add historical prices later.</small></div><div class="form-grid"><div class="field"><label for="trade-date">Trade date</label><input type="date" id="trade-date" required></div><div class="field"><label for="trade-shares">Shares</label><input type="number" id="trade-shares" min="1" max="1000000" step="1" placeholder="e.g. 10" required></div></div><div class="field"><label for="trade-price">Execution price per share <span class="muted">USD</span></label><div class="money-input"><span>$</span><input type="text" id="trade-price" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" placeholder="0.00" required></div></div><!-- preview shares times execution price -->
+<div class="trade-preview"><span>Trade amount</span><strong id="trade-preview">$0.00</strong></div><p class="form-error" id="trade-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="button secondary" data-close-dialog>Cancel</button><button class="button primary" id="save-trade" type="submit">Save trade</button></div></form></dialog>
+  <!-- stock and closing price tools are ledger-only -->
+  <dialog id="data-dialog" aria-labelledby="data-title">
+    <div class="dialog-heading"><div><p class="eyebrow">REFERENCE DATA</p><h2 id="data-title">Manage your data</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close data setup">×</button></div>
+    <p class="dialog-description">Add stocks and their historical closing prices here. Use unadjusted prices in USD and a period without stock splits.</p>
+    <div class="data-section">
+      <div class="step-heading"><span>01</span><h3>Add a stock</h3></div>
+<!-- register a stock ticker and company -->
+<form id="stock-form"><div class="form-grid stock-inputs"><div class="field"><label for="stock-ticker">Ticker</label><input id="stock-ticker" placeholder="AAPL" maxlength="15" required autocapitalize="characters"></div><div class="field"><label for="stock-name">Company name</label><input id="stock-name" placeholder="Apple Inc." maxlength="160" required></div></div><button type="submit" class="button secondary" id="add-stock">Add stock ＋</button><p id="stock-message" class="form-message" role="status" hidden></p></form>
+    </div>
+    <div class="data-section">
+      <div class="step-heading"><span>02</span><h3>Enter closing prices</h3></div>
+      <!-- save entered dates and closing prices -->
+      <form id="price-form">
+        <div class="field"><label for="price-stock">Stock</label><select id="price-stock" required></select></div>
+        <!-- javascript adds the editable price rows here -->
+        <div id="price-rows"></div>
+        <p class="dialog-description">Add one row per trading date. Saving an existing date updates its price.</p>
+        <p id="price-message" class="form-message" role="status" hidden></p>
+        <div class="price-form-actions"><button type="button" class="button secondary" id="add-price-row">＋ Add another date</button><button type="submit" class="button primary" id="save-prices">Save closing prices</button></div>
+      </form>
+    </div>
+    <div class="data-section">
+      <div class="price-history-heading"><div><h3>Saved closing prices</h3><p id="price-history-summary">Choose a stock to see its history.</p></div></div>
+      <!-- browse and correct saved closing prices -->
+      <div class="table-scroll price-history-table"><table><thead><tr><th>Date</th><th class="numeric">Close / USD</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="price-history-body"><tr><td colspan="3" class="table-empty">No closing prices yet.</td></tr></tbody></table></div>
+      <!-- load the latest or older price dates -->
+      <div class="price-pagination"><button type="button" class="button secondary" id="latest-prices">Latest dates</button><button type="button" class="button secondary" id="older-prices" disabled>Older dates →</button></div>
+    </div>
+  </dialog>
+  <!-- confirm removal of the selected trade -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title" class="small-dialog"><div class="dialog-heading"><h2 id="delete-title">Delete this trade?</h2><button class="icon-button" type="button" data-close-dialog aria-label="Cancel deletion">×</button></div><p id="delete-description" class="dialog-description"></p><p class="dialog-description">Your holdings history will be recalculated. This change cannot be undone.</p><p id="delete-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary" data-close-dialog>Keep trade</button><button class="button danger" id="confirm-delete">Delete trade</button></div></dialog>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Workspace</title>
+  <!-- homepage styles and portfolio loading -->
+  <link rel="stylesheet" href="/home.css">
+  <script type="module" src="/home.js"></script>
+</head>
+<body>
+  <!-- workspace title, portfolio choice, and tool buttons -->
+  <main class="home" aria-labelledby="workspace-title">
+    <h1 id="workspace-title">Workspace</h1>
+    <!-- portfolio options are filled from the database -->
+    <div class="home-portfolio"><label for="home-portfolio">Portfolio</label><select id="home-portfolio" disabled><option>Loading portfolios…</option></select></div>
+    <!-- each button carries the selected portfolio id -->
+    <nav class="home-links" aria-label="Workspace tools">
+      <a href="/trade-ledger.html" data-tool-link="/trade-ledger.html" aria-disabled="true">Trade ledger</a>
+      <a href="/historical-value.html" data-tool-link="/historical-value.html" aria-disabled="true">Historical value</a>
+    </nav>
+    <!-- show a message when portfolio loading fails -->
+    <p id="home-error" class="home-error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

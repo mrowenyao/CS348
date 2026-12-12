@@ -1,0 +1,55 @@
+3 main pages:
+
+Workspace: choose a portfolio, then open trade ledger or historical value
+Trade ledger: add, edit, delete, and filter trades.
+Historical value: view holdings, values, and a chart for a date range
+
+process:
+
+local -> server -> db.js -> sqlite db
+
+portfolio.py handles the queries, input checks, and calculations
+
+Database
+
+Portfolios((portfolio_id) Primary Key, name, currency, created_at)
+Stocks((stock_id) PK, ticker, company, currency)
+Prices((stock_id, price_date) PK, close_price)
+Trades((trade_id) PK, stock_id, portfolio_id, trade_date, side, share, price)
+
+Portfolios: portfolio details and creation time
+Stocks: ticker and company details
+Prices: closing price for a stock on a date
+Trades: purchases and sales for a stock and portfolio
+
+Other important info:
+
+- Money stored as cents and displayed in $
+- Currency in USD
+- Shares are +, whole numbers
+- Dates in YYYY-MM-DD format, 1900+
+- Trade side is BUY or SELL
+
+Formula:
+
+Shares held =  bought - sold
+Stock value = shares * closing price
+
+**a trade does not need a saved close.
+
+includes earlier trades when calculating starting holdings and starting
+value is before the selected start date.
+
+Indexes
+
+index_portfolio_date: portfolio and date filters.
+index_stock_check: portfolio, stock, and date filters, including
+share balance checks
+
+Not implemented: logins, splits, dividends, cash balances, returns, fractional shares.
+
+Set blocks
+
+Report limit: 3,660 days
+Trade limit: 1,000,000 shares and 1,000,000,000 cents per share
+Price batch limit: 500 entries

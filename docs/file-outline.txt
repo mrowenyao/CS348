@@ -1,0 +1,56 @@
+Project files
+
+Paths start at the project root.
+
+package.json: project information
+package-lock.json: recorded npm dependency versions
+server.js: starts Express, serves pages, and handles API routes
+db.js: sends database requests to the Python helper
+schema.sql: version 2 database tables, constraints, and indexes
+
+page
+
+public/index.html: Workspace home page + portfolio selector
+public/home.css: home page styling
+public/home.js: loads portfolios and sets tool links
+public/portfolio-selection.js: remembers and resolves the selected portfolio
+public/trade-ledger.html: ledger, filters, and data and trade dialogs
+public/historical-value.html: holdings table, filters, values, and chart
+public/portfolio.html: old page that redirects to Workspace
+public/app.js: tool page behavior, forms, tables, chart, and API requests
+public/styles.css: shared styles
+public/dark.css: dark theme and tool page layout
+
+scripts
+
+scripts/portfolio.py: queries, validation, trade and price operations, balance
+checks, reports, and transactions
+scripts/sqlite_bridge.py: opens SQLite, initializes the database,
+and sends operation results back as JSON
+scripts/init-db.js: initializes the database and prints version and row counts
+
+scripts/verify/common.py: creates a temporary database and provides helpers
+scripts/verify/test_trades.py: checks share balances and rejected trade changes
+scripts/verify/test_history.py: checks historical values and missing prices
+scripts/verify/test_transactions.py: checks rollback for trades and price batches
+scripts/verify/test_inputs.py: checks invalid inputs and SQL-like text
+scripts/verify/test_database.py: checks database creation and repeat startup
+
+Run all checks: python3 -m unittest discover -s scripts/verify -v
+
+Data and generated folders
+
+data/portfolio.sqlite: local database
+node_modules/: installed npm packages
+
+SQLite creates WAL and shared-memory files beside the database.
+
+Documentation
+
+docs/README.txt: requirements, setup, and site guide
+docs/design.txt: project and database design, calculations, and limits
+docs/file-outline.txt: this file
+
+Request flow
+
+server -> db -> sqlite_bridge -> portfolio -> browser

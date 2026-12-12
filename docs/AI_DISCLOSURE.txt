@@ -1,0 +1,17 @@
+AI DISCLOSURE STATEMENT:
+
+Which AI tools were used
+Codex
+ChatGPT
+
+What tasks the AI assisted with
+Site-building: main javascripts, css styling, all html pages
+javascript to python calling
+Server handling
+
+How the student verified or modified the AI-generated output
+Researched SQL + express and best practices for their implementation
+Thoroughly read and documented each and every generated script + file
+Double verified through other agents
+Added and removed various safeguards for inputs
+Wrote verification scripts for server + backend

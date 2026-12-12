@@ -1,0 +1,14 @@
+# installed packages
+node_modules/
+# local environment settings
+.env
+.env.local
+# generated system files and logs
+.DS_Store
+*.log
+
+# local sqlite database, backups, and journal files
+data/
+# generated python bytecode
+__pycache__/
+*.pyc
